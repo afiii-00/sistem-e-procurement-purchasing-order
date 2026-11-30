@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eProcure Internal — Sistem Pengadaan Barang Internal (PO)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN OVERLAY -->
+  <div id="login-screen" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">eP</div>
+        <div>
+          <h1>eProcure Internal</h1>
+          <p>Sistem Pengadaan Barang Internal (E-Procurement / Purchasing Order)</p>
+        </div>
+      </div>
+
+      <div class="login-banner">
+        <strong>Mode Simulasi Demo APSI:</strong> Pilih salah satu akun peran di bawah untuk langsung masuk sesuai hak akses (RBAC), atau gunakan tombol <em>Ganti Peran</em> di pojok kanan atas setelah masuk.
+      </div>
+
+      <div class="role-grid">
+        <button class="role-btn" onclick="loginAs('staf')">
+          <span class="role-dot dot-staf">SD</span>
+          <div class="role-meta">
+            <strong>Staf Divisi (Pemohon)</strong>
+            <span>Adrian Hanafi &bull; Divisi IT</span>
+            <small>Ajukan PR, Tracking, Konfirmasi Penerimaan</small>
+          </div>
+        </button>
+
+        <button class="role-btn" onclick="loginAs('manajer')">
+          <span class="role-dot dot-manajer">MJ</span>
+          <div class="role-meta">
+            <strong>Manajer / Kepala Divisi</strong>
+            <span>Muhammad Billal Shidiq &bull; Approver</span>
+            <small>Setujui/Tolak PR &amp; PO, Pantau Laporan</small>
+          </div>
+        </button>
+
+        <button class="role-btn" onclick="loginAs('purchasing')">
+          <span class="role-dot dot-purchasing">PC</span>
+          <div class="role-meta">
+            <strong>Staf Purchasing / Keuangan</strong>
+            <span>Muhammad Aiman Sayyaf &bull; Procurement</span>
+            <small>Kelola Katalog &amp; Vendor, Cek Anggaran, Buat &amp; Kirim PO</small>
+          </div>
+        </button>
+
+        <button class="role-btn" onclick="loginAs('vendor')">
+          <span class="role-dot dot-vendor">VN</span>
+          <div class="role-meta">
+            <strong>Vendor / Supplier (Eksternal)</strong>
+            <span>PT Nusantara Teknologi Mandiri</span>
+            <small>Terima Dokumen PO, Konfirmasi Pesanan &amp; Pengiriman</small>
+          </div>
+        </button>
+      </div>
+
+      <div class="login-footer">
+        Kelompok APSI &bull; Adrian, Billal, Aiman, Hafeedz, Hameed, Farhan, Sulaiman
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo sm">eP</div>
+        <div>
+          <div class="brand-title">eProcure Internal</div>
+          <div class="brand-sub">Purchasing Order System</div>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div id="sidebar-avatar" class="avatar-circle">SD</div>
+        <div class="user-info">
+          <div id="sidebar-name" class="user-name">Adrian Hanafi</div>
+          <div id="sidebar-role" class="user-role">STAF DIVISI IT</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn-ghost-dark" onclick="resetDemoData()" title="Kembalikan data awal demo">
+          &#8635; Reset Data Demo
+        </button>
+        <button class="btn-ghost-dark danger" onclick="logout()">
+          &#8592; Keluar (Login)
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="main-wrap">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="page-title">Dashboard &amp; Tracking Pengadaan</h2>
+          <p id="page-subtitle">Pantau pengajuan PR, persetujuan berjenjang, dan status PO secara real-time.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="session-pill" title="Auto-logout keamanan setelah 30 menit tidak aktif">
+            <span class="pulse-dot"></span>
+            Sesi: <strong id="session-timer">29:59</strong>
+          </div>
+          <div class="role-switcher">
+            <label for="quick-role">Ganti Peran:</label>
+            <select id="quick-role" onchange="switchRole(this.value)">
+              <option value="staf">Staf Divisi</option>
+              <option value="manajer">Manajer / Approver</option>
+              <option value="purchasing">Purchasing / Keuangan</option>
+              <option value="vendor">Vendor / Supplier</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC VIEW CONTAINER -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Detail</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
